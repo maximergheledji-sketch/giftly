@@ -110,6 +110,11 @@
       footer{flex-direction:column;padding:20px;text-align:center}
       .f-links{justify-content:center}
     }
+    .store-badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border:1px solid #a6a6a6;border-radius:12px;padding:8px 20px 9px 14px;text-decoration:none;text-align:left;transition:opacity .15s}
+    .store-badge:hover{opacity:.85}
+    .cta a.store-badge{color:#fff;text-decoration:none}
+    .store-badge small{display:block;font-size:11px;font-weight:500;line-height:1.1;letter-spacing:.1px}
+    .store-badge strong{display:block;font-size:21px;font-weight:600;line-height:1.1;letter-spacing:-.4px}
   </style>
 </head>
 <body>
@@ -123,8 +128,8 @@
   <h1>Wünsche,<br/>die ankommen.</h1>
   <p class="hero-sub">Erstell dein Profil, teile deine Interessen — und deine Freunde finden endlich Geschenke, die wirklich zu dir passen.</p>
   <div class="hero-btns">
-    <a href="https://apps.apple.com/de/app/gyft/id6817333870" class="btn-dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg>Im App&nbsp;Store laden</a>
-    <a href="https://play.google.com/store/apps/details?id=de.gyftapp.app" class="btn-dark"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C6.9 2.3 6 2.8 6 3.6z"/></svg>Bei Google&nbsp;Play laden</a>
+    <a href="https://apps.apple.com/de/app/gyft/id6817333870" class="store-badge" aria-label="Laden im App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
+    <a href="https://play.google.com/store/apps/details?id=de.gyftapp.app" class="store-badge" aria-label="Jetzt bei Google Play"><svg width="24" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00C3FF" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.4-.6-1-.6-1.7V3.5c0-.7.2-1.3.6-1.7z"/><path fill="#00E676" d="M3.6 1.8c.6-.6 1.6-.7 2.6-.1l11.1 6.3-3.5 4z"/><path fill="#FF3D57" d="m13.8 12 3.5 4-11.1 6.3c-1 .6-2 .5-2.6-.1z"/><path fill="#FFD400" d="m17.3 8 4 2.3c1.2.7 1.2 2.7 0 3.4l-4 2.3-3.5-4z"/></svg><span><small>JETZT BEI</small><strong>Google Play</strong></span></a>
     <a href="#how" class="btn-light">Wie es funktioniert <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
   <p class="stores">Kostenlos für iPhone und Android.</p>
@@ -224,8 +229,8 @@
   <h2>Nie wieder danebenschenken.</h2>
   <p class="cta-sub">Gyft ist kostenlos im App&nbsp;Store und bei Google&nbsp;Play. Bei Fragen erreichst du uns unter <a href="mailto:support@gyftapp.de">support@gyftapp.de</a>.</p>
   <div class="hero-btns">
-  <a href="https://apps.apple.com/de/app/gyft/id6817333870" class="btn-store"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg>Im App&nbsp;Store laden</a>
-  <a href="https://play.google.com/store/apps/details?id=de.gyftapp.app" class="btn-store"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 3.6v16.8c0 .8.9 1.3 1.6.9l14-8.4c.7-.4.7-1.4 0-1.8l-14-8.4C6.9 2.3 6 2.8 6 3.6z"/></svg>Bei Google&nbsp;Play laden</a>
+  <a href="https://apps.apple.com/de/app/gyft/id6817333870" class="store-badge" aria-label="Laden im App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
+  <a href="https://play.google.com/store/apps/details?id=de.gyftapp.app" class="store-badge" aria-label="Jetzt bei Google Play"><svg width="24" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00C3FF" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.4-.6-1-.6-1.7V3.5c0-.7.2-1.3.6-1.7z"/><path fill="#00E676" d="M3.6 1.8c.6-.6 1.6-.7 2.6-.1l11.1 6.3-3.5 4z"/><path fill="#FF3D57" d="m13.8 12 3.5 4-11.1 6.3c-1 .6-2 .5-2.6-.1z"/><path fill="#FFD400" d="m17.3 8 4 2.3c1.2.7 1.2 2.7 0 3.4l-4 2.3-3.5-4z"/></svg><span><small>JETZT BEI</small><strong>Google Play</strong></span></a>
   </div>
 </section>
 
