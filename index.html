@@ -175,14 +175,14 @@
        Es neigt sich zur Maus. */
     .logo3d{--t:clamp(104px,10vw,132px);position:relative;width:var(--t);height:var(--t);margin:56px auto 58px;perspective:700px;--rx:0deg;--ry:0deg}
     .logo-glow{position:absolute;left:50%;top:50%;width:330%;height:330%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-      background:radial-gradient(circle at 42% 45%,rgba(214,169,74,.34),transparent 45%),radial-gradient(circle at 60% 58%,rgba(124,108,255,.30),transparent 50%);
-      filter:blur(18px);opacity:0;transition:opacity 1.4s ease .3s;animation:breathe 6s ease-in-out infinite}
+      background:radial-gradient(circle at 42% 45%,rgba(214,169,74,.30),rgba(214,169,74,.10) 22%,transparent 48%),radial-gradient(circle at 60% 58%,rgba(124,108,255,.26),rgba(124,108,255,.08) 25%,transparent 52%);
+      opacity:0;transition:opacity 1.4s ease .3s;animation:breathe 6s ease-in-out infinite}
     @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08)}}
-    .tile-in{width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.4s var(--land),opacity .8s ease}
-    .anim .logo3d:not(.open) .tile-in{opacity:0;transform:translateY(60px) translateZ(-380px) rotateX(48deg)}
+    .tile-in{width:100%;height:100%;transition:transform 1.4s var(--land),opacity .8s ease}
+    .anim .logo3d:not(.open) .tile-in{opacity:0;transform:translateY(40px)}
     .tile{position:relative;width:100%;height:100%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .7s var(--land);animation:bob 7s ease-in-out infinite}
     @keyframes bob{50%{translate:0 -8px}}
-    .tile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,236,210,.35)) drop-shadow(0 0 2px rgba(255,255,255,.4))}
+    .tile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     .tile svg path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
     .anim .logo3d .tile svg path{stroke-dasharray:1;stroke-dashoffset:1}
     .anim .logo3d.open .tile svg path{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1)}
@@ -226,7 +226,7 @@
     @keyframes drift2{to{transform:translate(-8vw,-9vh) scale(.92)}}
 
     .pill{display:inline-flex;align-items:center;margin-bottom:26px;padding:7px 14px;border-radius:100px;font-size:12.5px;color:#3a3a40;
-      background:rgba(255,255,255,.72);border:1px solid transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      background:rgba(255,255,255,.72);border:1px solid transparent;
       background-image:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;
       box-shadow:0 8px 30px -14px rgba(124,108,255,.5)}
     .hero h1 .shine{background:linear-gradient(100deg,var(--black) 0%,var(--black) 38%,#b8873a 46%,#d97a62 52%,#7c6cff 58%,var(--black) 68%,var(--black) 100%);
@@ -253,7 +253,7 @@
     .mq-label{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mid);margin-bottom:22px}
     .mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
     .mq+.mq{margin-top:12px}
-    .mq-track{display:flex;gap:12px;padding-right:12px;flex:none;animation:mq 46s linear infinite}
+    .mq-track{display:flex;gap:12px;padding-right:12px;flex:none;animation:mq 46s linear infinite;will-change:transform}
     .mq.rev .mq-track{animation-direction:reverse;animation-duration:54s}
     .mq:hover .mq-track{animation-play-state:paused}
     @keyframes mq{to{transform:translateX(-100%)}}
@@ -264,8 +264,10 @@
     .feat-img{position:relative;padding:56px 0}
     /* Seiten-Untergrund wie zuvor nur hinter den Screenshots: feines Raster,
        warmes Licht unter dem Zeiger, violetter Schein von unten */
-    html{background:linear-gradient(180deg,#fbfbfc 0%,#f4f4f7 100%) fixed}
+    html{background:linear-gradient(180deg,#fbfbfc 0%,#f4f4f7 100%)}
+    html,body{overflow-x:hidden}
     body{background:transparent;position:relative}
+    .hero{overflow-x:clip}
     body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       background:radial-gradient(620px circle at var(--mx,50vw) var(--my,40vh),rgba(214,169,74,.15),transparent 60%),
         radial-gradient(ellipse 80% 55% at 50% 105%,rgba(124,108,255,.10),transparent 70%)}
@@ -303,6 +305,15 @@
       .chip small{display:none}
       .feat-img{padding:36px 0;border-radius:24px}
       .marquee{padding:34px 0 44px}
+    }
+    /* Handy und Tablet: teure Effekte weg, damit Scrollen flüssig bleibt */
+    @media(hover:none),(max-width:768px){
+      .hero-bg .glow{filter:none;animation:none;opacity:.6}
+      .fan::after{filter:none}
+      .tile{transform:none;transition:none}
+      .anim .rvb,.anim [data-split] .sw{filter:none}
+      .mq{-webkit-mask-image:none;mask-image:none}
+      nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
     }
     @media(prefers-reduced-motion:reduce){.hero-bg .glow,.mq-track,.chip,.hero h1 .shine{animation:none}}
     .btn-light{transition:opacity .15s,translate .5s var(--land)}
