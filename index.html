@@ -15,7 +15,8 @@
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{--black:#0a0a0a;--white:#ffffff;--off:#f6f6f4;--border:#e4e4e2;--mid:#6a6a6a}
@@ -115,6 +116,197 @@
     .cta a.store-badge{color:#fff;text-decoration:none}
     .store-badge small{display:block;font-size:11px;font-weight:500;line-height:1.1;letter-spacing:.1px}
     .store-badge strong{display:block;font-size:21px;font-weight:600;line-height:1.1;letter-spacing:-.4px}
+
+    /* ── 3D-Bewegung ──────────────────────────────────────────────────────
+       Alles nur, wenn das Skript <html class="anim"> setzt (nicht bei
+       „Bewegung reduzieren“, nicht ohne JS). Ankommen bremst lang ab, nichts
+       wächst aus dem Nichts; Bewegung kommt aus Tiefe (translateZ). */
+    :root{--land:cubic-bezier(.16,1,.3,1)}
+
+    /* Hero: drei Telefone im Raum, folgen der Maus, fächern beim Scrollen auf */
+    .hero{padding-bottom:0}
+    .hero h1{perspective:900px}
+    .hero h1 .w{display:inline-block;transform-origin:50% 100%}
+    .anim .hero h1 .w{opacity:0;transform:translateY(.42em) rotateX(-72deg)}
+    .anim .hero h1.go .w{opacity:1;transform:none;transition:transform 1.1s var(--land),opacity .5s ease;transition-delay:calc(var(--i) * 110ms)}
+    .anim .hero .rise{opacity:0;transform:translateY(22px)}
+    .anim .hero .rise.go{opacity:1;transform:none;transition:transform 1s var(--land),opacity .6s ease;transition-delay:var(--dl,0s)}
+
+    .hero-3d{width:100%;height:clamp(380px,48vw,600px);margin-top:56px;perspective:1500px;perspective-origin:50% 30%;display:flex;justify-content:center;align-items:flex-start;--mx:0;--my:0;--s:0}
+    .fan-in{transform-style:preserve-3d;transition:transform 1.6s var(--land) .35s,opacity .8s ease .35s}
+    .anim .hero-3d:not(.go) .fan-in{opacity:0;transform:translateY(160px) translateZ(-420px) rotateX(48deg)}
+    .fan{position:relative;width:clamp(168px,19vw,252px);aspect-ratio:720/1565;transform-style:preserve-3d;
+      transform:rotateX(calc(var(--my) * 1deg + var(--s) * 16deg)) rotateY(calc(var(--mx) * 1deg)) translateZ(calc(var(--s) * 60px))}
+    .fp{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.5s var(--land) .55s}
+    .fp.c{transform:translateZ(70px)}
+    .fp.l{transform:translateX(calc(-80% - var(--s) * 34%)) translateZ(calc(-30px - var(--s) * 60px)) rotateY(calc(22deg + var(--s) * 14deg))}
+    .fp.r{transform:translateX(calc(80% + var(--s) * 34%)) translateZ(calc(-30px - var(--s) * 60px)) rotateY(calc(-22deg - var(--s) * 14deg))}
+    .anim .hero-3d:not(.go) .fp.l,.anim .hero-3d:not(.go) .fp.r{transform:translateZ(-10px)}
+    .hero-3d.go.ready .fp{transition:none}
+    .ph3{position:absolute;inset:0;border-radius:14%/6.6%;background:#0a0a0a;padding:3.6%;
+      box-shadow:0 0 0 1px rgba(0,0,0,.05),0 50px 70px -30px rgba(0,0,0,.42),0 18px 30px -18px rgba(0,0,0,.3);animation:float 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+    .ph3 img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10.5%/4.9%}
+    .ph3::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(calc(110deg + var(--mx) * 2deg),rgba(255,255,255,.2) 0,rgba(255,255,255,0) 36%)}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+    /* weicher Schatten auf dem Boden */
+    .fan::after{content:"";position:absolute;left:-60%;right:-60%;bottom:-9%;height:9%;border-radius:50%;
+      background:radial-gradient(rgba(0,0,0,.16),transparent 70%);transform:translateZ(-80px) rotateX(90deg);filter:blur(6px)}
+
+    /* Feature-Telefone: kommen aus der Tiefe, drehen sich beim Scrollen */
+    .feat-img{perspective:1300px}
+    .feat-img .ent{transform-style:preserve-3d;transition:transform 1.3s var(--land),opacity .7s ease}
+    .anim .feat-img:not(.in) .ent{opacity:0;transform:translateY(70px) translateZ(-260px) rotateY(calc(var(--dir,1) * 38deg))}
+    .feat-img .phones{transform-style:preserve-3d;--p:0;
+      transform:rotateY(calc(var(--p) * var(--dir,1) * -16deg)) rotateX(calc(var(--p) * 9deg))}
+    .feat.flip .feat-img{--dir:-1}
+    .feat-img .phone{transform-style:preserve-3d;transition:scale .5s var(--land),box-shadow .5s ease}
+    .feat-img .phone:nth-child(1){transform:translateZ(36px) translateY(calc(var(--p) * -22px))}
+    .feat-img .phone:nth-child(2){transform:translateZ(-36px) translateY(calc(var(--p) * 30px))}
+    .feat-img .phone:hover{scale:1.035;box-shadow:0 34px 70px rgba(0,0,0,.16)}
+
+    /* Schritte klappen nacheinander nach vorn */
+    .steps{perspective:1000px}
+    .step{transform-origin:50% 0;transition:transform 1.1s var(--land),opacity .6s ease;transition-delay:calc(var(--i,0) * 130ms)}
+    .anim .steps:not(.in) .step{opacity:0;transform:translateY(40px) rotateX(-58deg)}
+
+    /* App-Logo im schwarzen Abschluss: das Logo kommt aus der Tiefe, das
+       Geschenk zeichnet sich Strich für Strich, dann hüpft der Deckel ab und zu.
+       Es neigt sich zur Maus. */
+    .logo3d{--t:clamp(104px,10vw,132px);position:relative;width:var(--t);height:var(--t);margin:56px auto 58px;perspective:700px;--rx:0deg;--ry:0deg}
+    .logo-glow{position:absolute;left:50%;top:50%;width:330%;height:330%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+      background:radial-gradient(circle at 42% 45%,rgba(214,169,74,.34),transparent 45%),radial-gradient(circle at 60% 58%,rgba(124,108,255,.30),transparent 50%);
+      filter:blur(18px);opacity:0;transition:opacity 1.4s ease .3s;animation:breathe 6s ease-in-out infinite}
+    @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08)}}
+    .tile-in{width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.4s var(--land),opacity .8s ease}
+    .anim .logo3d:not(.open) .tile-in{opacity:0;transform:translateY(60px) translateZ(-380px) rotateX(48deg)}
+    .tile{position:relative;width:100%;height:100%;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .7s var(--land);animation:bob 7s ease-in-out infinite}
+    @keyframes bob{50%{translate:0 -8px}}
+    .tile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,236,210,.35)) drop-shadow(0 0 2px rgba(255,255,255,.4))}
+    .tile svg path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .anim .logo3d .tile svg path{stroke-dasharray:1;stroke-dashoffset:1}
+    .anim .logo3d.open .tile svg path{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1)}
+    .logo3d.open .d1{transition-delay:.55s!important}.logo3d.open .d2{transition-delay:.85s!important}
+    .logo3d.open .d3{transition-delay:1.05s!important}.logo3d.open .d4{transition-delay:1.25s!important}.logo3d.open .d5{transition-delay:1.4s!important}
+    .tile .lidg,.tile .bowg{transform-box:fill-box;transform-origin:50% 100%}
+    .logo3d.open .lidg{animation:hop 5.5s ease-in-out 2.6s infinite}
+    .logo3d.open .bowg{animation:wiggle 5.5s ease-in-out 2.6s infinite}
+    @keyframes hop{0%,62%,100%{transform:none}70%{transform:translateY(-2.2px) rotate(-7deg)}78%{transform:translateY(0) rotate(1.5deg)}84%{transform:translateY(-.6px) rotate(-1deg)}90%{transform:none}}
+    @keyframes wiggle{0%,62%,100%{transform:none}70%{transform:translateY(-2.2px) rotate(-7deg) scale(1.12)}78%{transform:rotate(3deg) scale(.96)}86%{transform:rotate(-2deg)}92%{transform:none}}
+    .logo3d.open .logo-glow{opacity:1}
+
+    @media(max-width:768px){
+      .hero-3d{height:118vw;margin-top:44px}
+      .fan{width:44vw}
+      .fp.l{transform:translateX(calc(-58% - var(--s) * 20%)) translateZ(calc(-30px - var(--s) * 40px)) rotateY(calc(24deg + var(--s) * 10deg))}
+      .fp.r{transform:translateX(calc(58% + var(--s) * 20%)) translateZ(calc(-30px - var(--s) * 40px)) rotateY(calc(-24deg - var(--s) * 10deg))}
+    }
+    @media(prefers-reduced-motion:reduce){.ph3,.tile,.logo-glow{animation:none}}
+
+    /* ── Tech/Premium-Schicht ─────────────────────────────────────────────
+       Gleiches Design (weiß, Schwarz, Inter), dazu: kühleres Grau, ein
+       warmer Gold-Akzent aus der App, Raster und Licht als Untergrund,
+       Glas-Elemente in der Tiefe, Spotlights unter dem Mauszeiger. */
+    :root{--black:#09090b;--off:#f5f5f7;--border:#e6e6ea;--mid:#6e6e76;--gold:#d6a94a;--violet:#7c6cff;
+      --grad:linear-gradient(100deg,#d6a94a 0%,#e58a6e 48%,#7c6cff 100%);--mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+    nav{background:rgba(255,255,255,.66);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom-color:rgba(9,9,11,.06)}
+    .nav-link{padding:7px 14px;border-radius:100px;border:1px solid transparent;transition:color .2s,border-color .2s,background .2s}
+    .nav-link:hover{border-color:var(--border);background:rgba(255,255,255,.7)}
+    .btn-light{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    .store-badge{transition:opacity .15s,translate .5s var(--land),box-shadow .3s;box-shadow:0 10px 30px -12px rgba(9,9,11,.45)}
+
+    /* Hero-Untergrund: Lichtwolken + Raster-Boden, das langsam auf uns zuläuft */
+    .hero{position:relative;isolation:isolate;padding-top:150px}
+    .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .hero-bg .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75}
+    .hero-bg .g1{width:46vw;height:46vw;max-width:680px;max-height:680px;left:22%;top:46%;background:radial-gradient(circle,rgba(214,169,74,.55),transparent 62%);animation:drift1 18s ease-in-out infinite alternate}
+    .hero-bg .g2{width:40vw;height:40vw;max-width:600px;max-height:600px;right:18%;top:52%;background:radial-gradient(circle,rgba(124,108,255,.42),transparent 62%);animation:drift2 22s ease-in-out infinite alternate}
+    .hero-bg .g3{width:30vw;height:30vw;left:40%;top:8%;background:radial-gradient(circle,rgba(229,138,110,.18),transparent 65%);animation:drift1 26s ease-in-out infinite alternate-reverse}
+    @keyframes drift1{to{transform:translate(9vw,-6vh) scale(1.12)}}
+    @keyframes drift2{to{transform:translate(-8vw,-9vh) scale(.92)}}
+
+    .pill{display:inline-flex;align-items:center;margin-bottom:26px;padding:7px 14px;border-radius:100px;font-size:12.5px;color:#3a3a40;
+      background:rgba(255,255,255,.72);border:1px solid transparent;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      background-image:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;
+      box-shadow:0 8px 30px -14px rgba(124,108,255,.5)}
+    .hero h1 .shine{background:linear-gradient(100deg,var(--black) 0%,var(--black) 38%,#b8873a 46%,#d97a62 52%,#7c6cff 58%,var(--black) 68%,var(--black) 100%);
+      background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out 1.8s infinite}
+    @keyframes shine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+
+    /* Glas-Chips schweben vor dem Telefon-Fächer */
+    .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 15px 10px 11px;border-radius:14px;font-size:13px;font-weight:500;color:var(--black);
+      background:rgba(255,255,255,.94);border:1px solid rgba(9,9,11,.06);box-shadow:0 24px 50px -18px rgba(9,9,11,.35),0 2px 6px rgba(9,9,11,.05);
+      transition:opacity .8s ease,transform 1.4s var(--land);animation:float 6s ease-in-out infinite}
+    .chip i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;font-style:normal;font-size:12px;color:#fff;background:var(--black)}
+    .chip i.g{background:var(--grad)}
+    .chip small{font-weight:400;color:var(--mid);font-size:12px}
+    .chip.c1{left:-118%;top:14%;transform:translateZ(190px);animation-delay:-1s}
+    .chip.c2{right:-112%;top:44%;transform:translateZ(240px);animation-delay:-3s}
+    .chip.c3{left:-92%;top:70%;transform:translateZ(150px);animation-delay:-4.5s}
+    .anim .hero-3d:not(.go) .chip{opacity:0;transform:translateZ(0)}
+    .hero-3d.go .chip{transition-delay:1.1s}
+    .hero-3d.go .chip.c2{transition-delay:1.25s}.hero-3d.go .chip.c3{transition-delay:1.4s}
+    .ph3{box-shadow:0 0 0 1px rgba(9,9,11,.06),0 0 0 7px rgba(255,255,255,.5),0 60px 90px -36px rgba(9,9,11,.5),0 18px 30px -18px rgba(9,9,11,.3)}
+
+    /* Laufband der Interessen */
+    .marquee{padding:46px 0 60px;overflow:hidden}
+    .mq-label{text-align:center;font-family:var(--mono);font-size:12px;color:var(--mid);margin-bottom:22px}
+    .mq{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+    .mq+.mq{margin-top:12px}
+    .mq-track{display:flex;gap:12px;padding-right:12px;flex:none;animation:mq 46s linear infinite}
+    .mq.rev .mq-track{animation-direction:reverse;animation-duration:54s}
+    .mq:hover .mq-track{animation-play-state:paused}
+    @keyframes mq{to{transform:translateX(-100%)}}
+    .mq span{flex:none;padding:10px 18px;border-radius:100px;border:1px solid var(--border);background:var(--off);font-size:14px;color:#2b2b30;transition:background .2s,color .2s,border-color .2s}
+    .mq span:hover{background:var(--black);color:#fff;border-color:var(--black)}
+
+    /* Feature-Bühnen: Rasterfläche mit Licht, Telefone schweben darüber */
+    .feat-img{position:relative;padding:56px 0}
+    /* Seiten-Untergrund wie zuvor nur hinter den Screenshots: feines Raster,
+       warmes Licht unter dem Zeiger, violetter Schein von unten */
+    html{background:linear-gradient(180deg,#fbfbfc 0%,#f4f4f7 100%) fixed}
+    body{background:transparent;position:relative}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(620px circle at var(--mx,50vw) var(--my,40vh),rgba(214,169,74,.15),transparent 60%),
+        radial-gradient(ellipse 80% 55% at 50% 105%,rgba(124,108,255,.10),transparent 70%)}
+    .feat-img .phone{box-shadow:0 0 0 6px rgba(255,255,255,.7),0 40px 70px -30px rgba(9,9,11,.45)}
+    .feat-text .label,.how-label{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:0;color:#3a3a40;padding:5px 12px;border-radius:100px;
+      border:1px solid transparent;background-image:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;
+      box-shadow:0 8px 30px -14px rgba(124,108,255,.5)}
+    .anim .rvb{opacity:0;filter:blur(10px);transform:translateY(20px)}
+    .anim .in .rvb,.anim .rvb.in{opacity:1;filter:none;transform:none;transition:opacity .9s ease,filter 1s ease,transform 1.1s var(--land);transition-delay:calc(var(--i,0) * 90ms)}
+    .sw{display:inline-block}
+    .anim [data-split] .sw{opacity:0;filter:blur(8px);transform:translateY(.35em)}
+    .anim [data-split].in .sw{opacity:1;filter:none;transform:none;transition:opacity .7s ease,filter .8s ease,transform 1s var(--land);transition-delay:calc(var(--i) * 55ms)}
+
+    /* Schritte: Lichtkante unter dem Zeiger, leichte Neigung */
+    .steps{gap:14px;background:none;border-radius:0;overflow:visible}
+    .step{position:relative;border-radius:22px;border:1px solid var(--border);background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(214,169,74,.13),transparent 60%),var(--off);
+      transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+    .step::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s;
+      background:radial-gradient(240px circle at var(--x,50%) var(--y,0%),rgba(214,169,74,.9),rgba(124,108,255,.5) 40%,transparent 70%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+    .step:hover::before{opacity:1}
+    .steps.live .step{transition:transform .45s var(--land),opacity .6s ease;transition-delay:0s}
+    .step-n{font-family:var(--mono);display:inline-block;padding:3px 9px;border-radius:8px;background:#fff;border:1px solid var(--border);color:#4a4a52}
+
+    /* Abschluss: Raster, Licht, Spotlight unter dem Zeiger */
+    .cta{position:relative;overflow:hidden;isolation:isolate;background:#09090b}
+    .cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(600px circle at var(--x,50%) var(--y,20%),rgba(124,108,255,.18),transparent 60%),radial-gradient(ellipse 40% 35% at 50% 18%,rgba(214,169,74,.22),transparent 70%)}
+    .cta h2{background:linear-gradient(180deg,#fff 30%,#9b98a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .cta .store-badge{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 14px 40px -14px rgba(124,108,255,.55)}
+    @media(max-width:768px){
+      .chip{font-size:11.5px;padding:7px 11px 7px 8px;border-radius:11px}
+      .chip i{width:19px;height:19px;font-size:10px;border-radius:6px}
+      .chip.c1{left:-34%;top:6%;transform:translateZ(90px)}.chip.c2{right:-30%;top:40%;transform:translateZ(110px)}.chip.c3{left:-28%;top:76%;transform:translateZ(80px)}
+      .chip small{display:none}
+      .feat-img{padding:36px 0;border-radius:24px}
+      .marquee{padding:34px 0 44px}
+    }
+    @media(prefers-reduced-motion:reduce){.hero-bg .glow,.mq-track,.chip,.hero h1 .shine{animation:none}}
+    .btn-light{transition:opacity .15s,translate .5s var(--land)}
+    .cta h2 .sw{background:linear-gradient(180deg,#fff 30%,#9b98a6);-webkit-background-clip:text;background-clip:text;color:transparent}
   </style>
 </head>
 <body>
@@ -125,6 +317,8 @@
 </nav>
 
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
+  <p class="pill rise">Neu: Der Geschenke-Elf schlägt Ideen für deine Freunde vor</p>
   <h1>Wünsche,<br/>die ankommen.</h1>
   <p class="hero-sub">Erstell dein Profil, teile deine Interessen — und deine Freunde finden endlich Geschenke, die wirklich zu dir passen.</p>
   <div class="hero-btns">
@@ -133,6 +327,22 @@
     <a href="#how" class="btn-light">Wie es funktioniert <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
   <p class="stores">Kostenlos für iPhone und Android.</p>
+  <div class="hero-3d" aria-hidden="true">
+    <div class="fan-in"><div class="fan">
+      <div class="fp l"><div class="ph3" style="--d:-2.2s"><img src="/assets/profil.jpg" width="720" height="1565" alt="" /></div></div>
+      <div class="fp r"><div class="ph3" style="--d:-4.6s"><img src="/assets/ki-frage.jpg" width="720" height="1565" alt="" /></div></div>
+      <div class="fp c"><div class="ph3"><img src="/assets/swipe-stapel.jpg" width="720" height="1565" alt="" /></div></div>
+      <div class="chip c1"><i class="g">&#9829;</i>Passt zu mir</div>
+      <div class="chip c2"><i>M</i>Größe M <small>gespeichert</small></div>
+      <div class="chip c3"><i class="g">&#10003;</i>Reserviert <small>anonym</small></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="Interessen in Gyft">
+  <p class="mq-label">18 Interessen, von Gaming bis Tiere</p>
+  <div class="mq"><div class="mq-track"><span>Gaming</span><span>Gemeinsame Zeit</span><span>Persönliche Dinge</span><span>Sport &amp; Fitness</span><span>Kochen &amp; Backen</span><span>Süßes</span><span>Reisen</span><span>Kunst &amp; Kreativität</span><span>Musik</span></div><div class="mq-track" aria-hidden="true"><span>Gaming</span><span>Gemeinsame Zeit</span><span>Persönliche Dinge</span><span>Sport &amp; Fitness</span><span>Kochen &amp; Backen</span><span>Süßes</span><span>Reisen</span><span>Kunst &amp; Kreativität</span><span>Musik</span></div></div>
+  <div class="mq rev"><div class="mq-track"><span>Tech &amp; Gadgets</span><span>Mode</span><span>Beauty &amp; Pflege</span><span>Lesen</span><span>Outdoor &amp; Natur</span><span>Filme &amp; Serien</span><span>Heimwerken / DIY</span><span>Sammeln</span><span>Tiere / Haustiere</span></div><div class="mq-track" aria-hidden="true"><span>Tech &amp; Gadgets</span><span>Mode</span><span>Beauty &amp; Pflege</span><span>Lesen</span><span>Outdoor &amp; Natur</span><span>Filme &amp; Serien</span><span>Heimwerken / DIY</span><span>Sammeln</span><span>Tiere / Haustiere</span></div></div>
 </section>
 
 <hr class="divider"/>
@@ -149,7 +359,7 @@
       </div>
       <div class="feat-text">
         <p class="label">Entdecken</p>
-        <h3>Swipen statt suchen.</h3>
+        <h3 data-split>Swipen statt suchen.</h3>
         <p>Eine Karte nach der anderen: nach rechts für „Passt zu mir“, nach links für „Passt nicht“. Gyft lernt aus jedem Wisch und stellt den Stapel passend zu deinem Profil zusammen — mit Produkten bekannter Marken aus vielen Online-Shops. Zwischendurch kommt eine kurze Frage statt einer Karte. Ein Tipp genügt, und die nächsten Vorschläge treffen besser.</p>
       </div>
     </div>
@@ -163,7 +373,7 @@
       </div>
       <div class="feat-text">
         <p class="label">Deine Wunschliste</p>
-        <h3>Wünsche, bis zur Größe genau.</h3>
+        <h3 data-split>Wünsche, bis zur Größe genau.</h3>
         <p>Was dir gefällt, landet in „Ideen für mich“ — genau diese Liste sehen deine Freunde. Likest du Kleidung oder Schuhe, fragt Gyft gleich nach deiner Größe. Farbe oder Variante notierst du mit einem Satz dazu. Was du schon hast, schiebst du nach „Bereits erhalten“, damit es niemand doppelt schenkt.</p>
       </div>
     </div>
@@ -177,7 +387,7 @@
       </div>
       <div class="feat-text">
         <p class="label">Geschenk finden</p>
-        <h3>Kein Rätselraten mehr.</h3>
+        <h3 data-split>Kein Rätselraten mehr.</h3>
         <p>Im Profil deiner Freunde siehst du, was sie sich wünschen — samt Größe. Gyft erinnert dich rechtzeitig an den Geburtstag. Mit einem Tipp reservierst du ein Geschenk, anonym: Die beschenkte Person erfährt nie, von wem es kommt. Andere Freunde sehen nur, dass die Idee schon vergeben ist.</p>
       </div>
     </div>
@@ -191,7 +401,7 @@
       </div>
       <div class="feat-text">
         <p class="label">Events &amp; Nachrichten</p>
-        <h3>Feiern planen, Wichteln auslosen.</h3>
+        <h3 data-split>Feiern planen, Wichteln auslosen.</h3>
         <p>Lege Geburtstage, Weihnachtsfeiern und Partys an, lade deinen Kreis ein und sieh auf einen Blick, wer zugesagt hat. Beim Wichteln lost Gyft aus — jeder erfährt nur, wen er selbst beschenkt. Und wer zusammen schenken will, spricht sich direkt im Chat ab: wer was beisteuert, wer bestellt, wer die Karte schreibt.</p>
       </div>
     </div>
@@ -204,7 +414,7 @@
 <div class="wrap">
   <div class="how" id="how">
     <p class="how-label">So funktioniert Gyft</p>
-    <h2 class="how-title">Drei Schritte bis zum perfekten Geschenk.</h2>
+    <h2 class="how-title" data-split>Drei Schritte bis zum perfekten Geschenk.</h2>
     <div class="steps">
       <div class="step">
         <div class="step-n">01</div>
@@ -226,7 +436,18 @@
 </div>
 
 <section class="cta">
-  <h2>Nie wieder danebenschenken.</h2>
+  <div class="logo3d" aria-hidden="true">
+    <span class="logo-glow"></span>
+    <div class="tile-in"><div class="tile">
+      <svg viewBox="0 0 24 24">
+        <path class="d1" pathLength="1" d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/>
+        <path class="d2" pathLength="1" d="M12 12l0 9"/>
+        <g class="lidg"><path class="d3" pathLength="1" d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path class="d4" pathLength="1" d="M12 8l0 4"/>
+          <g class="bowg"><path class="d5" pathLength="1" d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></g></g>
+      </svg>
+    </div></div>
+  </div>
+  <h2 data-split>Nie wieder danebenschenken.</h2>
   <p class="cta-sub">Gyft ist kostenlos im App&nbsp;Store und bei Google&nbsp;Play. Bei Fragen erreichst du uns unter <a href="mailto:support@gyftapp.de">support@gyftapp.de</a>.</p>
   <div class="hero-btns">
   <a href="https://apps.apple.com/de/app/gyft/id6817333870" class="store-badge" aria-label="Laden im App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
@@ -248,5 +469,167 @@
   <div class="f-copy">© 2026 Gyft</div>
 </footer>
 
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('anim');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // ── Hero: Wörter einzeln aufrichten, dann Text und Telefone ──
+  const h1 = document.querySelector('.hero h1');
+  let n = 0;
+  [...h1.childNodes].forEach(node => {
+    if (node.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { frag.append(t); return; }
+      const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', n++); s.textContent = t; frag.append(s);
+    });
+    node.replaceWith(frag);
+  });
+  const rise = document.querySelectorAll('.hero .pill, .hero-sub, .hero .hero-btns, .hero .stores');
+  rise.forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--dl', (0.35 + i * 0.1) + 's'); });
+  const h3d = document.querySelector('.hero-3d');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    h1.classList.add('go'); rise.forEach(el => el.classList.add('go')); h3d.classList.add('go');
+    setTimeout(() => h3d.classList.add('ready'), 2200);
+  }));
+
+  // Maus neigt den Fächer (weich nachgezogen)
+  const m = { tx: 0, ty: 0, x: 0, y: 0, run: false };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    m.tx = (e.clientX / innerWidth - .5) * 18; m.ty = (e.clientY / innerHeight - .5) * -10;
+    if (!m.run) { m.run = true; requestAnimationFrame(tick); }
+  }, { passive: true });
+  function tick() {
+    m.x += (m.tx - m.x) * .07; m.y += (m.ty - m.y) * .07;
+    h3d.style.setProperty('--mx', m.x.toFixed(3)); h3d.style.setProperty('--my', m.y.toFixed(3));
+    if (Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .01) requestAnimationFrame(tick); else m.run = false;
+  }
+
+  // ── Scroll: Fächer öffnet sich, Feature-Telefone drehen sich ──
+  const imgs = [...document.querySelectorAll('.feat-img')];
+  imgs.forEach(el => {
+    const ph = el.querySelector('.phones'), ent = document.createElement('div');
+    ent.className = 'ent'; ph.replaceWith(ent); ent.append(ph);
+  });
+  let pending = false;
+  function onScroll() {
+    if (pending) return; pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const vh = innerHeight;
+      const hr = h3d.getBoundingClientRect();
+      h3d.style.setProperty('--s', clamp((vh * .55 - hr.top) / (vh * .9), 0, 1).toFixed(4));
+      imgs.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+        el.querySelector('.phones').style.setProperty('--p', p.toFixed(4));
+      });
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // ── Ankommen beim ersten Sichtbarwerden ──
+  document.querySelectorAll('.step').forEach((s, i) => s.style.setProperty('--i', i));
+  const gift = document.querySelector('.logo3d');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add(e.target === gift ? 'open' : 'in');
+    io.unobserve(e.target);
+  }), { threshold: .3 });
+  [...imgs, document.querySelector('.steps'), gift].forEach(el => el && io.observe(el));
+
+})();
+</script>
+
+<script>
+(() => {
+  if (!document.documentElement.classList.contains('anim')) return;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fein = matchMedia('(pointer: fine)').matches;
+
+  // Letztes Wort der Überschrift bekommt den Lichtlauf
+  const ws = document.querySelectorAll('.hero h1 .w');
+  ws.length && ws[ws.length - 1].classList.add('shine');
+
+  // Überschriften Wort für Wort, Absätze und Labels unscharf → scharf
+  document.querySelectorAll('[data-split]').forEach(h => {
+    let i = 0;
+    const walk = el => [...el.childNodes].forEach(node => {
+      if (node.nodeType === 1) { walk(node); return; }
+      if (node.nodeType !== 3) return;
+      const f = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { f.append(t); return; }
+        const s = document.createElement('span'); s.className = 'sw'; s.style.setProperty('--i', i++); s.textContent = t; f.append(s);
+      });
+      node.replaceWith(f);
+    });
+    walk(h);
+  });
+  document.querySelectorAll('.feat-text').forEach(t => [...t.children].forEach((c, i) => { if (!c.hasAttribute('data-split')) { c.classList.add('rvb'); c.style.setProperty('--i', i); } }));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.feat-text, [data-split]').forEach(el => io.observe(el));
+
+  // Nach dem Aufklappen reagieren die Schritt-Karten schnell auf die Maus
+  const steps = document.querySelector('.steps');
+  new MutationObserver((_, o) => { if (steps.classList.contains('in')) { setTimeout(() => steps.classList.add('live'), 1500); o.disconnect(); } })
+    .observe(steps, { attributes: true, attributeFilter: ['class'] });
+
+  if (!fein) return;
+
+  // Spotlight: Licht folgt dem Zeiger
+  const spot = (el, tilt) => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px');
+      if (tilt && steps.classList.contains('live')) {
+        el.style.setProperty('--tx', ((y / r.height - .5) * -7).toFixed(2) + 'deg');
+        el.style.setProperty('--ty', ((x / r.width - .5) * 9).toFixed(2) + 'deg');
+      }
+    });
+    if (tilt) el.addEventListener('pointerleave', () => { el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
+  };
+  document.querySelectorAll('.cta').forEach(el => spot(el, false));
+  document.querySelectorAll('.step').forEach(el => spot(el, true));
+
+  // Seitenlicht folgt dem Zeiger
+  let lp = false, lx = 0, ly = 0;
+  addEventListener('pointermove', e => {
+    lx = e.clientX; ly = e.clientY;
+    if (lp) return; lp = true;
+    requestAnimationFrame(() => { lp = false; document.body.style.setProperty('--mx', lx + 'px'); document.body.style.setProperty('--my', ly + 'px'); });
+  }, { passive: true });
+
+  // App-Logo neigt sich zur Maus
+  const logo = document.querySelector('.logo3d'), cta = document.querySelector('.cta');
+  cta.addEventListener('pointermove', e => {
+    const r = logo.getBoundingClientRect();
+    const dx = clamp((e.clientX - (r.left + r.width / 2)) / 260, -1, 1), dy = clamp((e.clientY - (r.top + r.height / 2)) / 260, -1, 1);
+    logo.style.setProperty('--ry', (dx * 22).toFixed(2) + 'deg'); logo.style.setProperty('--rx', (dy * -18).toFixed(2) + 'deg');
+  });
+  cta.addEventListener('pointerleave', () => { logo.style.setProperty('--ry', '0deg'); logo.style.setProperty('--rx', '0deg'); });
+
+  // Magnetische Knöpfe
+  document.querySelectorAll('.store-badge, .btn-light').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+  });
+})();
+</script>
 </body>
 </html>
