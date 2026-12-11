@@ -315,6 +315,9 @@
       .mq{-webkit-mask-image:none;mask-image:none}
       nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
       body::before{background:radial-gradient(ellipse 80% 55% at 50% 105%,rgba(124,108,255,.10),transparent 70%)}
+      /* Screenshots stehen sofort da, kein Einflug aus der Tiefe */
+      .anim .feat-img:not(.in) .ent{opacity:1;transform:none}
+      .feat-img .ent{transition:none}
     }
     @media(prefers-reduced-motion:reduce){.hero-bg .glow,.mq-track,.chip,.hero h1 .shine{animation:none}}
     .btn-light{transition:opacity .15s,translate .5s var(--land)}
@@ -551,11 +554,12 @@
   // ── Ankommen beim ersten Sichtbarwerden ──
   document.querySelectorAll('.step').forEach((s, i) => s.style.setProperty('--i', i));
   const gift = document.querySelector('.logo3d');
+  const touch = matchMedia('(hover:none),(max-width:768px)').matches;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add(e.target === gift ? 'open' : 'in');
     io.unobserve(e.target);
-  }), { threshold: .3 });
+  }), touch ? { threshold: 0, rootMargin: '0px 0px 15% 0px' } : { threshold: .3 });
   [...imgs, document.querySelector('.steps'), gift].forEach(el => el && io.observe(el));
 
 })();
@@ -591,7 +595,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
-  }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+  }), matchMedia('(hover:none),(max-width:768px)').matches ? { threshold: 0, rootMargin: '0px 0px 15% 0px' } : { threshold: .25, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.feat-text, [data-split]').forEach(el => io.observe(el));
 
   // Nach dem Aufklappen reagieren die Schritt-Karten schnell auf die Maus
