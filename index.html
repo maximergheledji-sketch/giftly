@@ -155,7 +155,7 @@
 
     /* Feature-Telefone: kommen aus der Tiefe, drehen sich beim Scrollen */
     .feat-img{perspective:1300px}
-    .feat-img .ent{transform-style:preserve-3d;transition:transform 1.3s var(--land),opacity .7s ease}
+    .feat-img .ent{width:100%;transform-style:preserve-3d;transition:transform 1.3s var(--land),opacity .7s ease}
     .anim .feat-img:not(.in) .ent{opacity:0;transform:translateY(70px) translateZ(-260px) rotateY(calc(var(--dir,1) * 38deg))}
     .feat-img .phones{transform-style:preserve-3d;--p:0;
       transform:rotateY(calc(var(--p) * var(--dir,1) * -16deg)) rotateX(calc(var(--p) * 9deg))}
@@ -314,6 +314,7 @@
       .anim .rvb,.anim [data-split] .sw{filter:none}
       .mq{-webkit-mask-image:none;mask-image:none}
       nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+      body::before{background:radial-gradient(ellipse 80% 55% at 50% 105%,rgba(124,108,255,.10),transparent 70%)}
     }
     @media(prefers-reduced-motion:reduce){.hero-bg .glow,.mq-track,.chip,.hero h1 .shine{animation:none}}
     .btn-light{transition:opacity .15s,translate .5s var(--land)}
@@ -340,9 +341,9 @@
   <p class="stores">Kostenlos für iPhone und Android.</p>
   <div class="hero-3d" aria-hidden="true">
     <div class="fan-in"><div class="fan">
-      <div class="fp l"><div class="ph3" style="--d:-2.2s"><img src="/assets/profil.jpg" width="720" height="1565" alt="" /></div></div>
-      <div class="fp r"><div class="ph3" style="--d:-4.6s"><img src="/assets/ki-frage.jpg" width="720" height="1565" alt="" /></div></div>
-      <div class="fp c"><div class="ph3"><img src="/assets/swipe-stapel.jpg" width="720" height="1565" alt="" /></div></div>
+      <div class="fp l"><div class="ph3" style="--d:-2.2s"><img src="/assets/profil.jpg" width="540" height="1173" alt="" /></div></div>
+      <div class="fp r"><div class="ph3" style="--d:-4.6s"><img src="/assets/ki-frage.jpg" width="540" height="1173" alt="" /></div></div>
+      <div class="fp c"><div class="ph3"><img src="/assets/swipe-stapel.jpg" width="540" height="1173" alt="" /></div></div>
       <div class="chip c1"><i class="g">&#9829;</i>Passt zu mir</div>
       <div class="chip c2"><i>M</i>Größe M <small>gespeichert</small></div>
       <div class="chip c3"><i class="g">&#10003;</i>Reserviert <small>anonym</small></div>
@@ -364,8 +365,8 @@
     <div class="feat">
       <div class="feat-img">
         <div class="phones">
-          <div class="phone small"><img src="/assets/swipe-stapel.jpg" width="720" height="1565" loading="lazy" alt="Der Kartenstapel in Gyft: Eine Karte mit einer Ray-Ban-Sonnenbrille wird gerade zur Seite gewischt, darunter liegt eine Carhartt-Jacke. Jede Karte zeigt Bild, Kategorie, Name, Preis und Shop." /></div>
-          <div class="phone small"><img src="/assets/ki-frage.jpg" width="720" height="1565" loading="lazy" alt="Eine kurze Frage im Kartenstapel: „Was reizt dich beim Musizieren oder Musikgenießen am meisten?“ mit Antworten zum Antippen und einem Feld zum Selbsteintippen." /></div>
+          <div class="phone small"><img src="/assets/swipe-stapel.jpg" width="540" height="1173" decoding="async" alt="Der Kartenstapel in Gyft: Eine Karte mit einer Ray-Ban-Sonnenbrille wird gerade zur Seite gewischt, darunter liegt eine Carhartt-Jacke. Jede Karte zeigt Bild, Kategorie, Name, Preis und Shop." /></div>
+          <div class="phone small"><img src="/assets/ki-frage.jpg" width="540" height="1173" decoding="async" alt="Eine kurze Frage im Kartenstapel: „Was reizt dich beim Musizieren oder Musikgenießen am meisten?“ mit Antworten zum Antippen und einem Feld zum Selbsteintippen." /></div>
         </div>
       </div>
       <div class="feat-text">
@@ -378,8 +379,8 @@
     <div class="feat flip">
       <div class="feat-img">
         <div class="phones">
-          <div class="phone small"><img src="/assets/groesse.jpg" width="720" height="1565" loading="lazy" alt="Nach einem Like auf einen Nike-Hoodie fragt ein kleines Fenster: „Welche Größe hättest du gern?“ mit den Größen XS bis XXL und einem Feld zum Eintippen." /></div>
-          <div class="phone small"><img src="/assets/ideen.jpg" width="720" height="1565" loading="lazy" alt="Die Liste „Ideen für mich“: gelikte Produkte wie eine Ray-Ban-Sonnenbrille und eine Dickies-Hose, darunter die Angabe „Größe M“, sortierbar nach Preis." /></div>
+          <div class="phone small"><img src="/assets/groesse.jpg" width="540" height="1173" decoding="async" alt="Nach einem Like auf einen Nike-Hoodie fragt ein kleines Fenster: „Welche Größe hättest du gern?“ mit den Größen XS bis XXL und einem Feld zum Eintippen." /></div>
+          <div class="phone small"><img src="/assets/ideen.jpg" width="540" height="1173" decoding="async" alt="Die Liste „Ideen für mich“: gelikte Produkte wie eine Ray-Ban-Sonnenbrille und eine Dickies-Hose, darunter die Angabe „Größe M“, sortierbar nach Preis." /></div>
         </div>
       </div>
       <div class="feat-text">
@@ -392,8 +393,8 @@
     <div class="feat">
       <div class="feat-img">
         <div class="phones">
-          <div class="phone small"><img src="/assets/profil.jpg" width="720" height="1565" loading="lazy" alt="Das Profil eines Freundes: seine Interessen, die Erinnerung „Geburtstag in 212 Tagen“, der Hinweis auf die anonyme Reservierung und „Gyft schlägt vor“ mit einem Polo-Ralph-Lauren-Pullover in Größe M und dem Knopf „Reservieren“." /></div>
-          <div class="phone small"><img src="/assets/reserviert.jpg" width="720" height="1565" loading="lazy" alt="Dieselbe Liste nach dem Reservieren: Bei den Air Jordan 4 in Größe 42 steht „Von dir reserviert“, eingeblendet ist „Reserviert – anonym &amp; überraschungssicher“." /></div>
+          <div class="phone small"><img src="/assets/profil.jpg" width="540" height="1173" decoding="async" alt="Das Profil eines Freundes: seine Interessen, die Erinnerung „Geburtstag in 212 Tagen“, der Hinweis auf die anonyme Reservierung und „Gyft schlägt vor“ mit einem Polo-Ralph-Lauren-Pullover in Größe M und dem Knopf „Reservieren“." /></div>
+          <div class="phone small"><img src="/assets/reserviert.jpg" width="540" height="1173" decoding="async" alt="Dieselbe Liste nach dem Reservieren: Bei den Air Jordan 4 in Größe 42 steht „Von dir reserviert“, eingeblendet ist „Reserviert – anonym &amp; überraschungssicher“." /></div>
         </div>
       </div>
       <div class="feat-text">
@@ -406,8 +407,8 @@
     <div class="feat flip">
       <div class="feat-img">
         <div class="phones">
-          <div class="phone small"><img src="/assets/events.jpg" width="720" height="1565" loading="lazy" alt="Ein Wichtel-Event zu Weihnachten: Datum 24. Dezember, Gästeliste mit Gastgeber und Zusagen, darunter die Auslosung „Du beschenkst“." /></div>
-          <div class="phone small"><img src="/assets/chat.jpg" width="720" height="1565" loading="lazy" alt="Ein Chat in Gyft: „Hey! Sollen wir zusammen was schenken?“ – zwei Freunde einigen sich auf 25 Euro pro Person, wer bestellt und wer sich um die Karte kümmert." /></div>
+          <div class="phone small"><img src="/assets/events.jpg" width="540" height="1173" decoding="async" alt="Ein Wichtel-Event zu Weihnachten: Datum 24. Dezember, Gästeliste mit Gastgeber und Zusagen, darunter die Auslosung „Du beschenkst“." /></div>
+          <div class="phone small"><img src="/assets/chat.jpg" width="540" height="1173" decoding="async" alt="Ein Chat in Gyft: „Hey! Sollen wir zusammen was schenken?“ – zwei Freunde einigen sich auf 25 Euro pro Person, wer bestellt und wer sich um die Karte kümmert." /></div>
         </div>
       </div>
       <div class="feat-text">
