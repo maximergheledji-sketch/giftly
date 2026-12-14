@@ -322,13 +322,55 @@
     @media(prefers-reduced-motion:reduce){.hero-bg .glow,.mq-track,.chip,.hero h1 .shine{animation:none}}
     .btn-light{transition:opacity .15s,translate .5s var(--land)}
     .cta h2 .sw{background:linear-gradient(180deg,#fff 30%,#9b98a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* Geschenkideen: Beispiele aus dem Katalog und die Shops dahinter.
+       Seit 14.12.2026, weil Partnernetzwerke eine Seite mit Inhalt verlangen.
+       Bilder kommen direkt von den Shops, ohne Referrer. */
+    .nav-links{display:flex;gap:4px}
+    .nav-links .nav-link{white-space:nowrap}
+    /* Schmale Handys: nur „Geschenkideen“ oben, „Wie es funktioniert“ steht als Knopf im Hero */
+    @media(max-width:420px){.nav-links .nav-link[href="#how"]{display:none}}
+    .ideas{padding:96px 0}
+    .ideas-title{font-size:clamp(32px,4vw,50px);font-weight:600;letter-spacing:-1.5px;line-height:1.1;max-width:620px;margin:0 0 18px}
+    .ideas-sub{font-size:15px;color:var(--mid);line-height:1.78;font-weight:300;max-width:620px;margin-bottom:48px}
+    .idea-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .idea{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--border);background:#fff;overflow:hidden;text-decoration:none;color:var(--black);transition:box-shadow .3s,translate .4s var(--land)}
+    .idea:hover{translate:0 -3px;box-shadow:0 24px 50px -24px rgba(9,9,11,.3)}
+    .idea-img{position:relative;aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--border)}
+    .idea-img img{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;display:block}
+    .idea-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+    .idea-kat{font-family:var(--mono);font-size:11px;color:var(--mid)}
+    .idea h3{font-size:14.5px;font-weight:600;letter-spacing:-.2px;line-height:1.3}
+    .idea-meta{font-size:12.5px;color:var(--mid);font-weight:300}
+    .idea-preis{font-size:13.5px;font-weight:500;margin-top:auto;padding-top:6px}
+    .ideas-note{font-size:11.5px;color:var(--mid);margin-top:14px}
+    .shops{margin-top:64px}
+    .shops h3,.pick h3{font-size:18px;font-weight:600;letter-spacing:-.4px;margin-bottom:16px}
+    .shop-list{display:flex;flex-wrap:wrap;gap:8px}
+    .shop-list li{list-style:none;padding:8px 15px;border-radius:100px;border:1px solid var(--border);background:var(--off);font-size:13.5px;color:#2b2b30}
+    .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+    .pick{border-radius:22px;border:1px solid var(--border);background:var(--off);padding:28px 26px}
+    .pick p{font-size:13.5px;color:var(--mid);line-height:1.72;font-weight:300}
+    @media(max-width:900px){.idea-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:768px){
+      .ideas{padding:64px 0}
+      .idea-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+      .idea-img img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+      .idea-body{padding:12px}
+      .idea h3{font-size:13.5px}
+      .picks{grid-template-columns:1fr}
+      .nav-link{padding:6px 9px;font-size:12.5px}
+    }
   </style>
 </head>
 <body>
 
 <nav>
   <a href="/" class="nav-logo"><svg class="mark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>Gyft.</a>
-  <a href="#how" class="nav-link">Wie es funktioniert</a>
+  <div class="nav-links">
+    <a href="#ideen" class="nav-link">Geschenkideen</a>
+    <a href="#how" class="nav-link">Wie es funktioniert</a>
+  </div>
 </nav>
 
 <section class="hero">
@@ -427,6 +469,106 @@
 <hr class="divider"/>
 
 <div class="wrap">
+  <section class="ideas" id="ideen" aria-labelledby="ideen-titel">
+    <p class="how-label">Geschenkideen</p>
+    <h2 class="ideas-title" id="ideen-titel" data-split>Über 6.000 Ideen von bekannten Marken.</h2>
+    <p class="ideas-sub">Der Katalog in Gyft umfasst über 6.000 Produkte von rund 1.900 Marken, sortiert nach 18 Interessen. Gyft zeigt dir daraus, was zu deinem Profil passt. Hier eine kleine Auswahl, wie sie im Swipe-Stapel auftauchen kann:</p>
+
+    <div class="idea-grid">
+      <a class="idea" href="https://www.mediamarkt.de/de/product/_apple-airpods-5-wireless-charging-case-3071596.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_183535376/fee_786_587_png" alt="Apple AirPods 5 mit Ladecase" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Tech &amp; Gadgets</span><h3>AirPods 5</h3><p class="idea-meta">Apple · bei MediaMarkt</p><p class="idea-preis">149,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.breuninger.com/de/marken/dior/miss-dior/1002942487/p/" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cms.brnstc.de/product_images/1122x1536_retina/cpro/media/images/product/25/5/3348901749251_0_1747205533613.jpg" alt="Dior Miss Dior Duftendes Haaröl" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Beauty &amp; Pflege</span><h3>Miss Dior Duftendes Haaröl</h3><p class="idea-meta">Dior · bei Breuninger</p><p class="idea-preis">72,00 €</p></div>
+      </a>
+      <a class="idea" href="https://www.coolblue.de/produkt/983241/ea-sports-fc-27-ps5.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://image.coolblue.nl/max/1000x1000/products/97344720" alt="EA Sports FC 27 für PlayStation 5" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Gaming</span><h3>EA Sports FC 27 (PS5)</h3><p class="idea-meta">EA Sports · bei Coolblue</p><p class="idea-preis">63,90 €</p></div>
+      </a>
+      <a class="idea" href="https://eu.govee.com/products/govee-glide-hexa-light-panels" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cdn.shopify.com/s/files/1/0558/4712/5176/files/B6061-10_Pack.png?v=1743394482&amp;width=800" alt="Govee Glide Hexa Lichtpaneele, 10er-Set" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Tech &amp; Gadgets</span><h3>Glide Hexa Light Panels (10er-Set)</h3><p class="idea-meta">Govee</p><p class="idea-preis">169,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.jochen-schweizer.de/geschenkbox/geschenkbox-wasser-und-wind/p/igtye" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://main.static.jsmd-group.com/assets/new_default_upload_bucket/geschenkbox-wasser-und-wind-JDEEBXWW01-1_1.jpg" alt="Jochen Schweizer Geschenkbox Wasser und Wind" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Gemeinsame Zeit</span><h3>Geschenkbox Wasser &amp; Wind (SUP, Segeln, Kanu)</h3><p class="idea-meta">Jochen Schweizer</p><p class="idea-preis">69,90 €</p></div>
+      </a>
+      <a class="idea" href="https://www.mediamarkt.de/de/product/_wacom-movinkpad-11-grafik-tablet-hellgrau-3049413.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_178730785/fee_786_587_png" alt="Wacom MovinkPad 11 Zeichentablet mit Stift" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Kunst &amp; Kreativität</span><h3>MovinkPad 11 Zeichentablet</h3><p class="idea-meta">Wacom · bei MediaMarkt</p><p class="idea-preis">479,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.cultbeauty.com/p/sol-de-janeiro-beija-flor-elasti-cream-240ml/13653742/" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://static.thcdn.com/productimg/original/13653742-1735269413391782.jpg" alt="Sol de Janeiro Beija Flor Elasti-Cream" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Beauty &amp; Pflege</span><h3>Beija Flor Elasti-Cream 240 ml</h3><p class="idea-meta">Sol de Janeiro · bei Cult Beauty</p><p class="idea-preis">46,00 €</p></div>
+      </a>
+      <a class="idea" href="https://www.longchamp.com/de/de/products/pochette-34175089001.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://www.longchamp.com/dw/image/v2/BCVX_PRD/on/demandware.static/-/Sites-LC-master-catalog/default/dwd13b71dd/images/DIS/34175089001_0.png?sw=800&amp;sh=800&amp;sm=fit" alt="Longchamp Le Pliage Original Pochette in Schwarz" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Mode</span><h3>Le Pliage Original Pochette</h3><p class="idea-meta">Longchamp</p><p class="idea-preis">90,00 €</p></div>
+      </a>
+      <a class="idea" href="https://www.parfumdreams.de/MUGLER/Damenduefte/Alien/Eau-de-Parfum-Spray-nachfuellbar/index_104642.aspx#variation=162723" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cdn2.parfumdreams.de/image/product/104642-162723-0-208.webp" alt="Mugler Alien Goddess Eau de Parfum" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Beauty &amp; Pflege</span><h3>Alien Goddess Eau de Parfum 60 ml</h3><p class="idea-meta">Mugler · bei parfumdreams</p><p class="idea-preis">69,14 €</p></div>
+      </a>
+      <a class="idea" href="https://www.breuninger.com/de/marken/jellycat/pluesch-spielzeug-amuseables-pain-au-chocolat/1003056548/p/" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cms.brnstc.de/product_images/1122x1536_retina/cpne/media/images/product/25/11/100305654812000_0_1763337600000.jpg" alt="Jellycat Amuseables Pain au Chocolat Plüschfigur" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Sammeln</span><h3>Amuseables Pain au Chocolat</h3><p class="idea-meta">Jellycat · bei Breuninger</p><p class="idea-preis">24,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.zooplus.de/shop/katzen/transport/katzenkamera/2671688?activeVariant=2671688.0" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://media.zooplus.com/bilder/1/800/3000874_catit_pixi_smart_mauskamera_ca_l7xb7xh9_7cm_wei__grau_01_3000874_117_1.jpg" alt="Catit PIXI Smart-Mauskamera" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Tiere / Haustiere</span><h3>PIXI Smart-Mauskamera</h3><p class="idea-meta">Catit · bei zooplus</p><p class="idea-preis">71,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.breuninger.com/de/marken/ugg/boots-mini-bailey-bow-ii/1001665950/p/" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cms.brnstc.de/product_images/1122x1536_retina/cpne/media/images/product/26/11/100166595015002_0_1793781246000.jpg" alt="UGG Mini Bailey Bow II Lammfell-Boots in Braun" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Mode</span><h3>Mini Bailey Bow II Lammfell-Boots</h3><p class="idea-meta">UGG · bei Breuninger</p><p class="idea-preis">219,99 €</p></div>
+      </a>
+      <a class="idea" href="https://www.coolblue.de/produkt/962326/ninja-af500euwh.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://image.coolblue.de/max/800xauto/products/2151896" alt="Ninja Foodi FlexDrawer Heißluftfritteuse" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Kochen &amp; Backen</span><h3>Foodi FlexDrawer Heißluftfritteuse 10,4 l</h3><p class="idea-meta">Ninja · bei Coolblue</p><p class="idea-preis">201,90 €</p></div>
+      </a>
+      <a class="idea" href="https://www.lookfantastic.de/p/natasha-denona-i-need-a-warm-eyeshadow-palette/15396766/" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://static.thcdn.com/productimg/original/15396766-3975169082715256.jpg" alt="Natasha Denona I Need A Warm Lidschattenpalette" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Beauty &amp; Pflege</span><h3>I Need A Warm Lidschattenpalette</h3><p class="idea-meta">Natasha Denona · bei LOOKFANTASTIC</p><p class="idea-preis">57,44 €</p></div>
+      </a>
+      <a class="idea" href="https://www.sportscheck.com/nike/nike-shox-tl-sneaker-herren-in-white-white-metallic-silver-max-orange-46/675857009.html" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://amp.sportscheck.com/i/sportscheck/D1000010013817905?$productimage_square$&amp;w=750&amp;fmt=auto" alt="Nike Shox TL Sneaker in Weiß und Silber" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Mode</span><h3>Shox TL Sneaker Herren</h3><p class="idea-meta">Nike · bei SportScheck</p><p class="idea-preis">134,99 €</p></div>
+      </a>
+      <a class="idea" href="https://barebells.de/products/chocolate-lover-bundle" target="_blank" rel="nofollow noopener">
+        <div class="idea-img"><img src="https://cdn.shopify.com/s/files/1/0785/0819/5876/files/EU--chocolate-lover-bundle-draft-hero-268ef82e22.png?v=1788944881&amp;width=600" alt="Barebells Chocolate Lover Bundle" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>
+        <div class="idea-body"><span class="idea-kat">Sport &amp; Fitness</span><h3>Chocolate Lover Bundle</h3><p class="idea-meta">Barebells</p><p class="idea-preis">51,99 €</p></div>
+      </a>
+    </div>
+    <p class="ideas-note">Preise Stand Dezember 2026, sie können sich im Shop ändern.</p>
+
+    <div class="shops">
+      <h3>Aus diesen Shops kommen viele Vorschläge</h3>
+      <ul class="shop-list">
+        <li>OTTO</li><li>Breuninger</li><li>Galaxus</li><li>Coolblue</li><li>Alternate</li><li>Thalia</li><li>Hugendubel</li><li>parfumdreams</li><li>Flaconi</li><li>Douglas</li><li>LOOKFANTASTIC</li><li>Cult Beauty</li><li>Bergfreunde</li><li>Bergzeit</li><li>SportScheck</li><li>engelhorn</li><li>BSTN</li><li>ABOUT YOU</li><li>Zalando</li><li>MediaMarkt</li><li>OBI</li><li>zooplus</li><li>World of Sweets</li><li>Jochen Schweizer</li><li>mydays</li><li>ESN</li><li>MORE Nutrition</li><li>Barebells</li>
+      </ul>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <h3>Ausgewählt, nicht gesammelt</h3>
+        <p>Jedes Produkt prüfen wir, bevor es in den Katalog kommt: Marke, Bild, Preis und die passende Kategorie. Doppelte Einträge und alles, was nicht nach Geschenk aussieht, bleiben draußen.</p>
+      </div>
+      <div class="pick">
+        <h3>Passend zum Profil</h3>
+        <p>Gyft gleicht die Vorschläge mit Interessen, Lieblingsmarken, No-Gos und Größen ab. Wer „kein Alkohol“ einträgt, bekommt keinen Wein vorgeschlagen.</p>
+      </div>
+      <div class="pick">
+        <h3>Direkt zum Shop</h3>
+        <p>Ein Tipp öffnet das Produkt beim Händler, gekauft wird dort. Manche Links sind Partnerlinks: Dann erhalten wir eine kleine Provision, für dich bleibt der Preis gleich.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="divider"/>
+
+<div class="wrap">
   <div class="how" id="how">
     <p class="how-label">So funktioniert Gyft</p>
     <h2 class="how-title" data-split>Drei Schritte bis zum perfekten Geschenk.</h2>
@@ -470,7 +612,7 @@
   </div>
 </section>
 
-<div class="affiliate">Als Amazon-Partner verdiene ich an qualifizierten Käufen.</div>
+<div class="affiliate">Als Amazon-Partner verdiene ich an qualifizierten Käufen. Gyft nutzt außerdem Partnerlinks anderer Shops.</div>
 
 <footer>
   <div class="f-logo"><svg class="mark" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>Gyft.</div>
