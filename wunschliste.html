@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Geteilte Wunschlisten gehören nicht in Suchmaschinen. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Wunschliste – Gyft</title>
+  <meta name="description" content="Eine Wunschliste, geteilt mit Gyft." />
+  <meta name="theme-color" content="#FBF8F4" />
+  <!-- Die Seite ist statisch, die Vorschau in Messengern deshalb für alle gleich.
+       Der Name steht im geteilten Bild und auf der Seite. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gyft" />
+  <meta property="og:title" content="Eine Wunschliste für dich" />
+  <meta property="og:description" content="Schau, was sich jemand aus deinem Freundeskreis wünscht." />
+  <meta property="og:url" content="https://gyftapp.de/wunschliste" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://eaapofzzcnoexusvcpal.supabase.co" crossorigin />
+  <style>
+    /* Design „Pastell & Glas“ wie in der App (lib/theme.ts, Pastellgrund.tsx):
+       warmes Papier, blasse Lichtflecken, Milchglas-Karten, dunkle Tinte. */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--paper:#FBF8F4;--ink:#211D2E;--soft:#5A5468;--sand:#F1EEE8;
+      --glas:rgba(255,255,255,.64);--rand:rgba(255,255,255,.9);--schatten:0 8px 36px rgba(60,55,80,.08);
+      --verlauf:linear-gradient(90deg,#EFECF8,#F8EDE7,#F8F2E3,#EEF5F1)}
+    [hidden]{display:none!important}
+    html{background:var(--paper)}
+    body{color:var(--ink);font-family:system-ui,-apple-system,'Inter',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;min-height:100dvh}
+    /* Läuft mit der Seite mit statt fest zu stehen: Safari (iOS 26) schneidet feste
+       Flächen an Statusleiste und Adresszeile hart ab. Oben und unten läuft das Licht weich aus. */
+    body{position:relative;--r:clamp(400px,95vw,780px)}
+    body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+      linear-gradient(var(--paper),rgba(251,248,244,0) 150px),
+      linear-gradient(to top,var(--paper),rgba(251,248,244,0) 180px),
+      radial-gradient(circle var(--r) at 12% 300px,rgba(214,208,240,.62),rgba(214,208,240,0) 72%),
+      radial-gradient(circle var(--r) at 98% 760px,rgba(246,220,208,.56),rgba(246,220,208,0) 72%),
+      radial-gradient(circle var(--r) at 4% 1240px,rgba(208,230,220,.54),rgba(208,230,220,0) 72%),
+      radial-gradient(circle var(--r) at 94% 1700px,rgba(214,208,240,.5),rgba(214,208,240,0) 72%)}
+    .seite{max-width:760px;margin:0 auto;padding:18px 18px 40px}
+    .glas{background:var(--glas);border:1px solid var(--rand);border-radius:24px;box-shadow:var(--schatten)}
+
+    .kopf{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:21px;font-weight:700;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+    .holen{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+    h1{font-size:clamp(28px,7.4vw,42px);font-weight:750;letter-spacing:-1.1px;line-height:1.1;margin-top:26px;overflow-wrap:anywhere;text-wrap:balance}
+    .unter{color:var(--soft);font-size:16px;margin-top:8px}
+
+    .liste{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+    .wunsch{padding:11px;display:flex;flex-direction:column}
+    .bild{position:relative;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;overflow:hidden;font-size:52px;background:#fff}
+    .bild.emoji{background:var(--sand)}
+    .bild img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+    .name{font-size:14.5px;font-weight:600;letter-spacing:-.1px;line-height:1.3;margin:11px 3px 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .preis{font-size:14.5px;font-weight:600;margin:5px 3px 0;font-variant-numeric:tabular-nums}
+    .shop{font-size:12px;color:var(--soft);margin:1px 3px 0;overflow-wrap:anywhere}
+    .zumshop{margin-top:auto;padding-top:12px}
+    .zumshop a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+    .rest{padding:0;background:linear-gradient(150deg,#EFECF8,#F8EDE7 45%,#F8F2E3 72%,#EEF5F1)}
+    .rest button{flex:1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;border:0;border-radius:24px;background:none;color:var(--ink);font-family:inherit;font-size:14.5px;cursor:pointer}
+    .rest strong{font-size:38px;font-weight:750;letter-spacing:-1.5px;line-height:1.1}
+
+    .mehr{padding:28px 20px 24px;margin-top:20px;text-align:center}
+    .zeichen{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:#fff;box-shadow:var(--schatten)}
+    .mehr h2{font-size:24px;font-weight:750;letter-spacing:-.6px;line-height:1.2;text-wrap:balance}
+    .mehr p{color:var(--soft);font-size:15px;max-width:440px;margin:10px auto 0;text-wrap:pretty}
+    .stores{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+    .store-badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:12px;padding:8px 20px 9px 14px;text-decoration:none;text-align:left}
+    .store-badge small{display:block;font-size:11px;font-weight:500;line-height:1.1}
+    .store-badge strong{display:block;font-size:21px;font-weight:600;line-height:1.1;letter-spacing:-.4px}
+    .nick{margin-top:14px;min-height:44px;padding:0 20px;border:1px solid var(--rand);border-radius:999px;background:var(--verlauf);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    .zumshop a,.store-badge,.holen,.nick,.knopf{transition:transform .2s ease,opacity .2s ease}
+    .zumshop a:active,.store-badge:active,.holen:active,.nick:active,.knopf:active{transform:scale(.97)}
+    @media(hover:hover){.zumshop a:hover,.store-badge:hover,.knopf:hover{opacity:.85}}
+
+    .leer{padding:56px 24px;margin-top:40px;text-align:center}
+    .leer h1{margin-top:0;font-size:clamp(24px,6.4vw,34px)}
+    .leer .unter{max-width:420px;margin-left:auto;margin-right:auto}
+    .knopf{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+
+    footer{margin-top:26px;padding:0 3px;font-size:12.5px;color:var(--soft)}
+    footer p{margin-bottom:10px}
+    footer a{color:var(--soft);margin-right:16px}
+    @media(min-width:620px){.liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){.zumshop a,.store-badge,.holen,.nick,.knopf{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="seite">
+    <header class="kopf">
+      <a class="logo" href="/" aria-label="Gyft"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>Gyft.</a>
+      <a class="holen glas" href="/app">App holen</a>
+    </header>
+
+    <main>
+      <div id="laedt" class="leer glas" role="status"><p class="unter">Wunschliste wird geladen …</p></div>
+
+      <div id="meldung" class="leer glas" hidden>
+        <h1 id="meldung-titel"></h1>
+        <p id="meldung-text" class="unter"></p>
+        <button id="nochmal" class="knopf" type="button" hidden>Noch einmal versuchen</button>
+        <a id="zur-app" class="knopf" href="/app" hidden>Gyft ansehen</a>
+      </div>
+
+      <div id="inhalt" hidden>
+        <h1 id="titel"></h1>
+        <p class="unter">Eine kleine Auswahl zum Verschenken.</p>
+        <ul id="liste" class="liste"></ul>
+        <section id="mehr" class="mehr glas">
+          <span class="zeichen"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg></span>
+          <h2 id="mehr-titel"></h2>
+          <p id="mehr-text"></p>
+          <div class="stores">
+            <a id="ios" href="https://apps.apple.com/de/app/gyft/id6817333870" class="store-badge" aria-label="Laden im App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75 1.4 0 1.79.75 3.02.72 1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.44-3.67zM14.07 5.86c.64-.78 1.07-1.85.95-2.93-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.78-.97 2.83 1.02.08 2.07-.52 2.71-1.29z"/></svg><span><small>Laden im</small><strong>App Store</strong></span></a>
+            <a id="android" href="https://play.google.com/store/apps/details?id=de.gyftapp.app" class="store-badge" aria-label="Jetzt bei Google Play"><svg width="24" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00C3FF" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.4-.6-1-.6-1.7V3.5c0-.7.2-1.3.6-1.7z"/><path fill="#00E676" d="M3.6 1.8c.6-.6 1.6-.7 2.6-.1l11.1 6.3-3.5 4z"/><path fill="#FF3D57" d="m13.8 12 3.5 4-11.1 6.3c-1 .6-2 .5-2.6-.1z"/><path fill="#FFD400" d="m17.3 8 4 2.3c1.2.7 1.2 2.7 0 3.4l-4 2.3-3.5-4z"/></svg><span><small>JETZT BEI</small><strong>Google Play</strong></span></a>
+          </div>
+          <button id="nick" class="nick" type="button"></button>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p id="partner-hinweis" hidden>Links mit dem Hinweis „Partnerlink“ führen über ein Partnerprogramm zum Shop. Kaufst du darüber ein, erhält Gyft eine Provision. Für dich ändert sich der Preis nicht.</p>
+      <p id="preis-hinweis" hidden>Preise können sich im Shop geändert haben.</p>
+      <a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>
+    </footer>
+  </div>
+
+  <script>
+    // Geteilte Wunschliste aus der App („Wunschliste teilen“, 23.12.2026).
+    //
+    // Der Server (Funktion geteilte_wunschliste) liefert nur die höchstens 5
+    // ausgewählten Wünsche und die ANZAHL der übrigen. Der Schlüssel steht hinter
+    // „#“ und geht damit nicht an den Webserver. Der Zugang unten ist der
+    // öffentliche Schlüssel, der auch in jeder ausgelieferten App steckt.
+    (function () {
+      var API = "https://eaapofzzcnoexusvcpal.supabase.co/rest/v1/rpc/geteilte_wunschliste";
+      var OEFFENTLICHER_SCHLUESSEL = "sb_publishable_ELs25YNmbrQQd0esvTeUGA_WpFD7EL8";
+
+      // ⚠️ Gleiche Shops und gleiche Regeln wie lib/partnerlinks.ts im App-Repo.
+      // Kommt dort ein Shop dazu, hier auch. Nie etwas Persönliches in den Link.
+      var AWIN = { "breuninger.com": "11590", "otto.de": "14336", "coolblue.de": "85171", "bstn.com": "104975", "flaconi.de": "14598", "pfotenklee.de": "131171" };
+      var TRADEDOUBLER = { "hugendubel.de": "249407" };
+
+      function shopHost(link) {
+        var m = /^https?:\/\/([^/?#:]+)/i.exec(link);
+        return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+      }
+      function ottoZiel(link) {
+        var m = /^https?:\/\/(?:www\.)?otto\.de\/extern\/\?(?:[^#]*&)?page=([^&#]+)/i.exec(link);
+        if (!m) return link;
+        try {
+          var pfad = decodeURIComponent(m[1]);
+          return /^\/(?!\/)/.test(pfad) ? "https://www.otto.de" + pfad : link;
+        } catch (e) { return link; }
+      }
+      function partnerlink(link) {
+        var host = shopHost(link);
+        if (Object.hasOwn(AWIN, host)) return "https://www.awin1.com/cread.php?awinmid=" + AWIN[host] + "&awinaffid=3187659&ued=" + encodeURIComponent(ottoZiel(link));
+        if (Object.hasOwn(TRADEDOUBLER, host)) return "https://clk.tradedoubler.com/click?p=" + TRADEDOUBLER[host] + "&a=3513613&url=" + encodeURIComponent(link);
+        return link;
+      }
+      // Selbst eingetragene Wünsche können alles Mögliche als Link tragen: nur
+      // echte Webadressen zulassen, „shop.de/x“ ohne https ergänzen.
+      function webLink(roh) {
+        var t = (roh || "").trim();
+        if (/^https?:\/\/[^\s/]+/i.test(t)) return t;
+        return /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#]\S*)?$/i.test(t) ? "https://" + t : "";
+      }
+
+      // Festes Symbol „öffnet extern“, wie am Knopf „Produkt ansehen“ in der App.
+      var PFEIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg>';
+
+      function $(id) { return document.getElementById(id); }
+      function el(tag, klasse, text) {
+        var e = document.createElement(tag);
+        if (klasse) e.className = klasse;
+        if (text) e.textContent = text;
+        return e;
+      }
+      function zeige(id) {
+        ["laedt", "meldung", "inhalt"].forEach(function (x) { $(x).hidden = x !== id; });
+      }
+      function meldung(titel, text, nochmal) {
+        $("meldung-titel").textContent = titel;
+        $("meldung-text").textContent = text;
+        $("nochmal").hidden = !nochmal;
+        $("zur-app").hidden = !!nochmal;
+        zeige("meldung");
+      }
+      function beendet() {
+        meldung("Diese Wunschliste gibt es hier nicht mehr", "Der Link wurde abgeschaltet oder ist unvollständig. Frag am besten nach einem neuen.", false);
+      }
+
+      function karte(w) {
+        var li = el("li", "wunsch glas");
+        var bild = el("div", "bild");
+        function emoji() { bild.className = "bild emoji"; bild.textContent = w.emoji || "🎁"; }
+        if (/^https:\/\//i.test(w.bild || "")) {
+          var img = el("img");
+          img.alt = "";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = emoji;
+          img.src = w.bild;
+          bild.appendChild(img);
+        } else emoji();
+        li.appendChild(bild);
+        li.appendChild(el("div", "name", w.name));
+        if (w.preis) li.appendChild(el("div", "preis", /[€$£]/.test(w.preis) ? w.preis : w.preis + " €"));
+        var link = webLink(w.url);
+        if (link) {
+          var ziel = partnerlink(link);
+          var partner = ziel !== link;
+          li.appendChild(el("div", "shop", shopHost(link) + (partner ? " · Partnerlink" : "")));
+          var zeile = el("div", "zumshop");
+          var a = el("a", "", "Zum Shop");
+          a.href = ziel;
+          a.insertAdjacentHTML("afterbegin", PFEIL);
+          a.target = "_blank";
+          a.rel = partner ? "noopener sponsored" : "noopener nofollow";
+          a.setAttribute("aria-label", w.name + " im Shop ansehen" + (partner ? " (Partnerlink)" : ""));
+          zeile.appendChild(a);
+          li.appendChild(zeile);
+          if (partner) $("partner-hinweis").hidden = false;
+        }
+        return li;
+      }
+
+      function zeigeListe(d) {
+        var name = d.nickname || "Gyft";
+        document.title = "Wunschliste von " + name + " – Gyft";
+        $("titel").textContent = "Wunschliste von " + name;
+        var liste = $("liste");
+        liste.textContent = "";
+        $("partner-hinweis").hidden = true;
+        $("preis-hinweis").hidden = false;
+        d.wuensche.forEach(function (w) { liste.appendChild(karte(w)); });
+        var n = d.weitere;
+        // Letzte Kachel: wie viele es noch gibt; führt zum App-Hinweis darunter.
+        if (n > 0) {
+          var li = el("li", "wunsch glas rest");
+          var b = el("button");
+          b.type = "button";
+          b.appendChild(el("strong", "", "+" + n));
+          b.appendChild(el("span", "", (n === 1 ? "weiterer Wunsch" : "weitere Wünsche") + " in Gyft"));
+          b.onclick = function () {
+            $("mehr").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          };
+          li.appendChild(b);
+          liste.appendChild(li);
+        }
+        $("mehr-titel").textContent = n > 1 ? "Noch " + n + " weitere Wünsche in Gyft" : n === 1 ? "Noch 1 weiterer Wunsch in Gyft" : "Du möchtest etwas davon schenken?";
+        $("mehr-text").textContent = (n > 0 ? "Hol dir die kostenlose App und such @" + name + ", dann siehst du die ganze Liste. " : "Hol dir die kostenlose App und such @" + name + ". ") +
+          "Reserviere dort, was du schenkst, damit niemand dasselbe kauft. " + name + " erfährt davon nichts.";
+        $("nick").textContent = "@" + name + " kopieren";
+        $("nick").onclick = function () {
+          navigator.clipboard.writeText(name).then(function () {
+            $("nick").textContent = "Kopiert";
+            setTimeout(function () { $("nick").textContent = "@" + name + " kopieren"; }, 2000);
+          }, function () { $("nick").textContent = "@" + name; });
+        };
+        zeige("inhalt");
+      }
+
+      // Am Handy nur den passenden Store zeigen, am Computer beide.
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      if (/Android/i.test(ua)) $("ios").hidden = true;
+      else if (ios) $("android").hidden = true;
+
+      function laden() {
+        var token = location.hash.slice(1);
+        if (!/^[a-f0-9]{24}$/.test(token)) return beendet();
+        $("partner-hinweis").hidden = $("preis-hinweis").hidden = true;
+        zeige("laedt");
+        fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: OEFFENTLICHER_SCHLUESSEL },
+          body: JSON.stringify({ p_token: token })
+        })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) { if (d && d.wuensche && d.wuensche.length) zeigeListe(d); else beendet(); })
+          .catch(function () { meldung("Das hat nicht geklappt", "Die Wunschliste konnte nicht geladen werden. Prüfe deine Verbindung.", true); });
+      }
+      $("nochmal").onclick = laden;
+      window.addEventListener("hashchange", laden);
+      laden();
+    })();
+  </script>
+</body>
+</html>
