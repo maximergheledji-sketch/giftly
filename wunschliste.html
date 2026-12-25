@@ -54,7 +54,7 @@
     .liste{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
     .wunsch{padding:11px;display:flex;flex-direction:column}
     .bild{position:relative;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;overflow:hidden;font-size:52px;background:#fff}
-    .bild.emoji{background:var(--sand)}
+    .bild.logo-kachel{background:linear-gradient(135deg,#EFECF8,#F8EDE7,#F8F2E3)}
     .bild img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
     .name{font-size:14.5px;font-weight:600;letter-spacing:-.1px;line-height:1.3;margin:11px 3px 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .preis{font-size:14.5px;font-weight:600;margin:5px 3px 0;font-variant-numeric:tabular-nums}
@@ -179,6 +179,8 @@
         return /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#]\S*)?$/i.test(t) ? "https://" + t : "";
       }
 
+      // Ohne Produktbild (eigene Wünsche): Gyft-Logo statt Emoji.
+      var LOGO = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2"/><path d="M12 8l0 13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>';
       // Festes Symbol „öffnet extern“, wie am Knopf „Produkt ansehen“ in der App.
       var PFEIL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg>';
 
@@ -206,15 +208,15 @@
       function karte(w) {
         var li = el("li", "wunsch glas");
         var bild = el("div", "bild");
-        function emoji() { bild.className = "bild emoji"; bild.textContent = w.emoji || "🎁"; }
+        function ohneBild() { bild.className = "bild logo-kachel"; bild.innerHTML = LOGO; }
         if (/^https:\/\//i.test(w.bild || "")) {
           var img = el("img");
           img.alt = "";
           img.referrerPolicy = "no-referrer";
-          img.onerror = emoji;
+          img.onerror = ohneBild;
           img.src = w.bild;
           bild.appendChild(img);
-        } else emoji();
+        } else ohneBild();
         li.appendChild(bild);
         li.appendChild(el("div", "name", w.name));
         if (w.preis) li.appendChild(el("div", "preis", /[€$£]/.test(w.preis) ? w.preis : w.preis + " €"));
